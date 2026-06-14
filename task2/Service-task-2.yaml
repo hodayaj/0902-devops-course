@@ -3,10 +3,10 @@ kind: Service
 metadata:
   name: my-web-app-service
 spec:
-  type: NodePort # סוג השירות המאפשר חשיפה מחוץ ל-Cluster דרך הפורט של השרת
+  type: NodePort
   selector:
-    app: web-app # קריטי: חייב להתאים בדיוק לתווית (Label) שהגדרנו בתוך ה-Deployment
+    app: web-app
   ports:
-    - port: 5000         # הפורט שבו ה-Service יאזין בתוך ה-Cluster
-      targetPort: 5000   
+    - port: 5000
+      targetPort: 5000  
       nodePort: 30001  
