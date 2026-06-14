@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-web-app-service
+spec:
+  type: NodePort # סוג השירות המאפשר חשיפה מחוץ ל-Cluster דרך הפורט של השרת
+  selector:
+    app: web-app # קריטי: חייב להתאים בדיוק לתווית (Label) שהגדרנו בתוך ה-Deployment
+  ports:
+    - port: 5000         # הפורט שבו ה-Service יאזין בתוך ה-Cluster
+      targetPort: 5000   
+      nodePort: 30001  

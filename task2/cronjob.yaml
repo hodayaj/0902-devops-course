@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: my-periodic-task
+spec:
+  schedule: "*/1 * * * *" # ביטוי קרון שאומר: "רוץ בכל דקה עגולה"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          containers:
+          - name: periodic-worker
+            image: busybox:1.36 # אימג' קליל של לינוקס שמכיל פקודות בסיסיות
+            imagePullPolicy: IfNotPresent
+            command:
+            - /bin/sh
+            - -c
+            - echo "Starting periodic task automated by Kubernetes..."; date; echo "Task completed successfully!"
+          restartPolicy: OnFailure # מדיניות הפעלה מחדש במקרה של שגיאה
